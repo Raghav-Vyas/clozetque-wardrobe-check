@@ -4,7 +4,10 @@
   "private": true,
   "description": "Validate wardrobe selections against an authorised inventory snapshot",
   "main": "index.js",
-  "scripts": {"test": "node --test index.test.js"},
+  "scripts": {
+    "test": "node --test index.test.js",
+    "test:coverage": "node --test --experimental-test-coverage index.test.js"
+  },
   "engines": {"node": ">=20"},
   "license": "MIT"
 }

@@ -38,3 +38,15 @@ Errors are sorted and contain no item IDs. Unavailable items contribute no roles
 ## Project status
 
 Initial developer preview. Feedback on layered outfits, alternate garment systems and accessible error messages is welcome. See CONTRIBUTING.md.
+
+## API
+
+### `checkLook(inventory, ids, options?)`
+
+Returns `{ok: boolean, errors: string[]}`. It throws `TypeError` for malformed inventory, selection IDs or options.
+
+- `inventory`: array of authorised inventory snapshots.
+- `ids`: array of selected item IDs.
+- `options.requireShoes`: boolean; defaults to `true`. Set to `false` to allow a valid outfit without footwear.
+
+The result contains only stable error codes. It does not include item IDs or other inventory details.

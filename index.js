@@ -5,6 +5,8 @@ function checkLook(inventory, ids, options = {}) {
   const roles = new Set(['top','bottom','one','shoe','layer','accessory'])
   if (!Array.isArray(inventory) || !Array.isArray(ids) || !options ||
       typeof options !== 'object' || Array.isArray(options)) throw TypeError('Invalid input')
+  if (Object.prototype.hasOwnProperty.call(options, 'requireShoes') &&
+      typeof options.requireShoes !== 'boolean') throw TypeError('Invalid options')
   const catalog = new Map()
   for (const row of inventory) {
     if (!row || !valid(row.id) || catalog.has(row.id) || !roles.has(row.role) ||
